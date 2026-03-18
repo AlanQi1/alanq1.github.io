@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deutsch Vocab MVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="bg-pattern" aria-hidden="true"></div>
+    <main class="container">
+      <header class="hero">
+        <h1>德语词库训练营</h1>
+        <p>导入文档 -> 自动识别词库 -> 按章节背诵 -> 默写巩固</p>
+      </header>
+
+      <section class="panel import-panel">
+        <h2>1. 导入文档</h2>
+        <p class="hint">支持 .txt / .md / .docx，或直接粘贴文本。</p>
+        <div class="import-row">
+          <input id="fileInput" type="file" accept=".txt,.md,.docx,text/plain" />
+          <button id="parseBtn" class="btn">开始解析</button>
+        </div>
+        <textarea id="rawText" rows="8" placeholder="在这里粘贴德语文本，建议带章节标题（如 Kapitel 1）..."></textarea>
+        <p id="statusText" class="status">等待导入</p>
+      </section>
+
+      <section class="panel chapters-panel">
+        <h2>2. 章节与词库</h2>
+        <div class="import-row">
+          <label for="chapterSelect">选择章节</label>
+          <select id="chapterSelect"></select>
+          <button id="exportBtn" class="btn btn-secondary">导出词库 JSON</button>
+        </div>
+        <div id="chapterMeta" class="hint">暂无章节</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>单词</th>
+                <th>出现次数</th>
+                <th>示例句</th>
+                <th>中文释义（可编辑）</th>
+              </tr>
+            </thead>
+            <tbody id="vocabTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid-two">
+        <section class="panel memorize-panel">
+          <h2>3. 章节背诵</h2>
+          <div class="card" id="flashcard">
+            <p id="cardWord" class="word">请先解析文档</p>
+            <p id="cardHint" class="hint"></p>
+            <p id="cardMeaning" class="meaning hidden"></p>
+          </div>
+          <div class="actions">
+            <button id="prevCardBtn" class="btn btn-secondary">上一张</button>
+            <button id="revealBtn" class="btn">显示释义</button>
+            <button id="nextCardBtn" class="btn btn-secondary">下一张</button>
+          </div>
+          <div class="actions">
+            <button id="markKnownBtn" class="btn">认识</button>
+            <button id="markUnknownBtn" class="btn btn-danger">不熟</button>
+          </div>
+          <p id="memorizeStats" class="hint">无数据</p>
+        </section>
+
+        <section class="panel dictation-panel">
+          <h2>4. 默写练习</h2>
+          <p id="dictationPrompt" class="prompt">请先选择章节并开始默写</p>
+          <div class="actions">
+            <button id="newQuestionBtn" class="btn">新题目</button>
+          </div>
+          <input id="dictationInput" type="text" placeholder="输入你默写的单词" />
+          <div class="actions">
+            <button id="checkAnswerBtn" class="btn">提交答案</button>
+          </div>
+          <p id="dictationFeedback" class="hint"></p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
